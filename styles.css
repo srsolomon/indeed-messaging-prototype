@@ -1,0 +1,248 @@
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bg: #f6f8fb;
+  --panel: #ffffff;
+  --line: #d5d9e0;
+  --text: #1f2a37;
+  --muted: #667085;
+  --brand: #2557d6;
+  --warn: #b54708;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-shell {
+  max-width: 780px;
+  margin: 2rem auto;
+  padding: 1rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.role-toggle {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.role-btn {
+  border: 0;
+  background: transparent;
+  padding: 0.45rem 0.85rem;
+  cursor: pointer;
+}
+
+.role-btn.active {
+  background: var(--brand);
+  color: #fff;
+}
+
+.status-panel {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+
+.timestamp {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.banner {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #dbe3fb;
+  background: #f2f6ff;
+}
+
+.actions {
+  margin-top: 0.85rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.actions button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+}
+
+.actions .primary {
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand);
+}
+
+.actions .danger {
+  border-color: #f3c5b4;
+  background: #fff5f0;
+  color: #8a3007;
+}
+
+.thread {
+  margin-top: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  height: 320px;
+  overflow: auto;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  background: #fafcff;
+}
+
+.message {
+  max-width: 72%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+.message.recruiter {
+  align-self: flex-end;
+  background: #eaf1ff;
+}
+
+.message.candidate {
+  align-self: flex-start;
+  background: #fff;
+}
+
+.meta {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.skeleton {
+  width: 210px;
+  height: 48px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #e6ebf3 0%, #f5f8fc 50%, #e6ebf3 100%);
+  background-size: 200% 100%;
+  animation: loading 1.2s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.composer {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.6rem;
+}
+
+.composer input {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.55rem 0.65rem;
+}
+
+.composer button {
+  border: 1px solid var(--brand);
+  border-radius: 8px;
+  background: var(--brand);
+  color: #fff;
+  padding: 0.55rem 0.8rem;
+  cursor: pointer;
+}
+
+.composer input:disabled,
+.composer button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.hidden {
+  display: none;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: grid;
+  place-items: center;
+}
+
+.modal {
+  width: min(420px, 94vw);
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 1rem;
+}
+
+.modal h2 {
+  margin-top: 0;
+}
+
+.modal select {
+  width: 100%;
+  margin-top: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.55rem;
+}
+
+.modal-actions {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
