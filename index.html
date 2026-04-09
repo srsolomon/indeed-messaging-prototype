@@ -3,43 +3,1715 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Indeed Messaging Prototype</title>
+    <title>Messages — Indeed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <main class="app-shell">
-      <header class="topbar">
-        <h1>Indeed Messaging Prototype</h1>
-        <div class="role-toggle" role="group" aria-label="Role switcher">
-          <button id="roleRecruiter" class="role-btn active" data-role="recruiter">Recruiter</button>
-          <button id="roleCandidate" class="role-btn" data-role="candidate">Candidate</button>
+    <script>
+      (function () {
+        try {
+          if (sessionStorage.getItem("indeed-messaging-prototype-role") === "candidate") {
+            document.documentElement.classList.add("proto-boot-candidate");
+          }
+        } catch (e) {
+          /* ignore */
+        }
+      })();
+    </script>
+    <div id="recruiterApp" class="recruiter-app" data-view="recruiter">
+      <header class="global-header" aria-label="Global">
+        <div class="global-header__inner">
+          <a href="#" class="logo" aria-label="Indeed home">indeed</a>
+          <div class="global-header__actions">
+            <button type="button" class="icon-btn icon-btn--nav" aria-label="Help">
+              <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"
+                />
+              </svg>
+            </button>
+            <button type="button" class="icon-btn icon-btn--nav" aria-label="Notifications">
+              <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"
+                />
+              </svg>
+            </button>
+            <button type="button" class="icon-btn icon-btn--nav" aria-label="Messages">
+              <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
+                />
+              </svg>
+            </button>
+            <span class="header-divider" aria-hidden="true"></span>
+            <button type="button" class="employer-chip" aria-haspopup="listbox" aria-expanded="false">
+              <svg class="employer-chip__company-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"
+                />
+              </svg>
+              <span class="employer-chip__stack">
+                <span class="employer-chip__row">
+                  <span class="employer-chip__name">Wavewood</span>
+                  <svg class="icon-svg icon-svg--sm" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor" d="M7 10l5 5 5-5H7z" />
+                  </svg>
+                </span>
+                <span class="employer-chip__owner">Owner: alisapazos@wavewood.com</span>
+              </span>
+            </button>
+            <span class="header-divider" aria-hidden="true"></span>
+            <button type="button" class="user-menu" aria-haspopup="menu" aria-expanded="false">
+              <svg class="user-menu__profile" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
+                />
+              </svg>
+              <span class="user-menu__email">alex.wong@wavewood.com</span>
+              <svg class="icon-svg icon-svg--sm" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M7 10l5 5 5-5H7z" />
+              </svg>
+            </button>
+          </div>
         </div>
       </header>
 
-      <section class="status-panel">
-        <span class="chip" id="statusChip">Status: Awaiting</span>
-        <span class="timestamp" id="statusTimestamp">Last updated: --</span>
-      </section>
+      <div class="messages-subheader">
+        <div class="messages-subheader__inner">
+          <div class="messages-subheader__left">
+            <h1 class="messages-title">Messages</h1>
+            <span class="messages-subheader__vdiv" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
 
-      <section class="banner" id="statusBanner" aria-live="polite">
-        Candidate has not responded yet.
-      </section>
+      <div class="dashboard">
+        <nav class="nav-rail" aria-label="Primary">
+          <button type="button" class="nav-rail__item" title="Menu" aria-label="Menu">
+            <svg class="nav-rail__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" />
+            </svg>
+          </button>
+          <button type="button" class="nav-rail__item nav-rail__item--create" title="Create" aria-label="Create">
+            <svg class="nav-rail__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+            </svg>
+          </button>
+          <button type="button" class="nav-rail__item" title="Home" aria-label="Home">
+            <svg class="nav-rail__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h5z" />
+            </svg>
+          </button>
+          <button type="button" class="nav-rail__item" title="Jobs" aria-label="Jobs">
+            <svg class="nav-rail__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"
+              />
+            </svg>
+          </button>
+          <button type="button" class="nav-rail__item" title="Campaigns" aria-label="Campaigns">
+            <svg class="nav-rail__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.39 3.6 1.39 1.67 0 3.12-.79 4.24-1.82l-2.84-2.84-1.41 1.41L16 17.59l-4.24-4.24-1.41 1.41L14 19.41zM4 11h4v2H4v-2zm0 6h4v2H4v-2z" />
+            </svg>
+          </button>
+          <button type="button" class="nav-rail__item" title="Search resumes" aria-label="Search resumes">
+            <svg class="nav-rail__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C8.01 14 6 11.99 6 9.5S8.01 5 10.5 5 15 7.01 15 9.5 13.99 14 11.5 14z"
+              />
+            </svg>
+          </button>
+          <button type="button" class="nav-rail__item nav-rail__item--active" title="Candidates" aria-label="Candidates">
+            <svg class="nav-rail__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"
+              />
+            </svg>
+          </button>
+          <button type="button" class="nav-rail__item" title="Interviews" aria-label="Interviews">
+            <svg class="nav-rail__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"
+              />
+            </svg>
+          </button>
+          <button type="button" class="nav-rail__item" title="Analytics" aria-label="Analytics">
+            <svg class="nav-rail__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M5 9.2h3V19H5V9.2zM10.6 5h2.8v14h-2.8V5zm5.6 8H19v6h-2.8v-6z" />
+            </svg>
+          </button>
+          <button type="button" class="nav-rail__item" title="Tools" aria-label="Tools">
+            <svg class="nav-rail__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z" />
+            </svg>
+          </button>
+        </nav>
 
-      <section class="actions" id="actionBar"></section>
+        <aside class="convo-list" aria-label="Conversations">
+          <div class="convo-list__filter">
+            <label class="filter-combobox" for="jobFilter">
+              <span class="filter-combobox__inner">
+                <span class="filter-combobox__label">
+                  <span class="filter-combobox__label-text">Filter by job</span><span class="filter-combobox__colon">:</span>
+                </span>
+                <select id="jobFilter" class="filter-combobox__select" aria-label="Filter by job">
+                  <option>All jobs</option>
+                </select>
+                <span class="filter-combobox__chev" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M7 10l5 5 5-5H7z" />
+                  </svg>
+                </span>
+              </span>
+            </label>
+          </div>
+          <ul class="convo-list__items" role="listbox" aria-label="Conversations">
+            <li
+              class="convo-item"
+              data-thread-id="cindy"
+              tabindex="0"
+              role="option"
+              aria-selected="true"
+              aria-label="Cindy Garcia, awaiting response"
+            >
+              <div class="convo-item__row">
+                <span class="convo-item__name">Cindy Garcia</span>
+                <span class="convo-item__date">Oct 26</span>
+              </div>
+              <p class="convo-item__snippet">Hello Cindy, Based on the experience and skills</p>
+              <div class="convo-item__meta">
+                <span class="convo-item__status">Awaiting response</span>
+                <span class="convo-item__dot" aria-hidden="true">•</span>
+                <span class="convo-item__job">Customer Service Associate</span>
+              </div>
+            </li>
+            <li
+              class="convo-item"
+              data-thread-id="maria"
+              tabindex="0"
+              role="option"
+              aria-selected="false"
+              aria-label="Maria Santos, interested"
+            >
+              <div class="convo-item__row">
+                <span class="convo-item__name">Maria Santos</span>
+                <span class="convo-item__date">Oct 24</span>
+              </div>
+              <p class="convo-item__snippet">Interested in this role.</p>
+              <div class="convo-item__meta">
+                <span class="convo-item__status">Interested</span>
+                <span class="convo-item__dot" aria-hidden="true">•</span>
+                <span class="convo-item__job">Customer Experience Associate</span>
+              </div>
+            </li>
+            <li
+              class="convo-item"
+              data-thread-id="james"
+              tabindex="0"
+              role="option"
+              aria-selected="false"
+              aria-label="James Okafor, declined"
+            >
+              <div class="convo-item__row">
+                <span class="convo-item__name">James Okafor</span>
+                <span class="convo-item__date">Oct 21</span>
+              </div>
+              <p class="convo-item__snippet">Declined your invitation.</p>
+              <div class="convo-item__meta">
+                <span class="convo-item__status">Declined</span>
+                <span class="convo-item__dot" aria-hidden="true">•</span>
+                <span class="convo-item__job">Contact Center Representative</span>
+              </div>
+            </li>
+          </ul>
+        </aside>
 
-      <section class="thread" id="thread" aria-label="Message thread"></section>
+        <section class="convo-main" aria-label="Conversation">
+          <div class="convo-main__header">
+            <div>
+              <h2 class="convo-main__name" id="convoMainName">Cindy Garcia</h2>
+              <p class="convo-main__title" id="convoMainTitle">Customer Service Representative at Amazon</p>
+            </div>
+            <div class="convo-main__header-actions">
+              <div class="convo-main__header-hot hidden" id="recruiterHeaderHotActions" aria-hidden="true">
+                <button type="button" class="header-hot-btn" id="openPhoneDetailsBtn">
+                  <svg class="header-hot-btn__icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
+                    />
+                  </svg>
+                  View phone details
+                </button>
+              </div>
+            </div>
+          </div>
 
-      <footer class="composer">
-        <label for="composerInput" class="sr-only">Message</label>
-        <input
-          id="composerInput"
-          type="text"
-          placeholder="Write a message..."
-          autocomplete="off"
-        />
-        <button id="sendBtn">Send</button>
-      </footer>
-    </main>
+          <div class="convo-main__toolbar hidden" id="recruiterProtoToolbar" aria-hidden="true">
+            <span class="chip" id="statusChip">Status: Awaiting</span>
+            <span class="timestamp" id="statusTimestamp">Last updated: --</span>
+          </div>
+
+          <div class="convo-main__scroll">
+            <div class="date-divider" aria-hidden="true">
+              <span class="date-divider__line"></span>
+              <span class="date-divider__label" id="recruiterThreadDateLabel">Today</span>
+              <span class="date-divider__line"></span>
+            </div>
+
+            <div class="message-thread-block" id="staticRecruiterMessage">
+              <div class="message-thread-block__inner">
+                <div class="message-card__avatar message-card__avatar--photo" aria-hidden="true">
+                  <svg class="message-card__avatar-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path
+                      fill="#595959"
+                      d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
+                    />
+                  </svg>
+                </div>
+                <div class="message-thread-block__content">
+                  <div class="message-card__sender">
+                    <span class="message-card__you">You</span>
+                    <span class="message-card__dot" aria-hidden="true">•</span>
+                    <span class="message-card__time">10:15 pm</span>
+                  </div>
+                  <div class="message-card__body">
+                    <p id="staticOutreachHello">Hello Cindy,</p>
+                    <p>
+                      Based on the experience and skills listed in your resume, we think you’d make a great addition to
+                      our team at Evergreen Delivery Services. The job details are included below, please let me know if you are interested.
+                    </p>
+                    <p>Thank you!</p>
+                    <p class="message-card__signoff">Alex Wong</p>
+                  </div>
+
+                  <div class="job-card" aria-label="Job opportunity">
+                    <div class="job-card__top">
+                      <div class="job-card__pill">
+                        <svg class="job-card__pill-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            fill="#2557a7"
+                            d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"
+                          />
+                        </svg>
+                        <span class="job-card__pill-text">Job opportunity</span>
+                      </div>
+                      <h3 class="job-card__title" id="jobCardTitleStatic">Customer Service Associate</h3>
+                      <p class="job-card__company" id="jobCardCompanyStatic">Evergreen Delivery Services</p>
+                      <p class="job-card__location" id="jobCardLocationStatic">Seattle, WA</p>
+                    </div>
+                    <div class="job-card__rule"></div>
+                    <div class="job-card__tags">
+                      <span class="job-tag job-tag--solid">
+                        <svg class="job-tag__icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            fill="currentColor"
+                            d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"
+                          />
+                        </svg>
+                        <span id="jobCardTagPayLabel">From $15.60 per hour</span>
+                      </span>
+                      <span class="job-tag job-tag--solid">
+                        <svg class="job-tag__icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            fill="currentColor"
+                            d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"
+                          />
+                        </svg>
+                        <span id="jobCardTagScheduleLabel">Full-time</span>
+                      </span>
+                    </div>
+                    <div class="job-card__details">
+                      <p id="jobCardDetail0">Position: Warehouse Team Member (Full-Time)</p>
+                      <p id="jobCardDetail1">Location: Kent, Washington 98101, USA</p>
+                      <p id="jobCardDetail2">Pay Rate: {$15.80-$19.75/hr.}</p>
+                      <p id="jobCardDetail3">• Base pay is $15.80/hr. Earn additional $2.00/hr. through 4/30/2020</p>
+                    </div>
+                    <button type="button" class="job-card__more" id="openJobDescModalBtn">View full description</button>
+                    <div class="job-card__rule"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="message-thread-block message-thread-block--candidate-msg hidden" id="recruiterDeclinedRow">
+              <div class="message-thread-block__inner">
+                <div class="message-card__avatar message-card__avatar--photo" aria-hidden="true">
+                  <svg class="message-card__avatar-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path
+                      fill="#595959"
+                      d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
+                    />
+                  </svg>
+                </div>
+                <div class="message-thread-block__content message-thread-block__content--candidate-msg">
+                  <div class="message-card__sender">
+                    <span class="message-card__peer" id="declinedResponseSenderName">Candidate</span>
+                    <span class="message-card__dot" aria-hidden="true">•</span>
+                    <span class="message-card__time">11:20 am</span>
+                  </div>
+                  <div
+                    class="candidate-response-bubble"
+                    id="recruiterDeclinedModule"
+                    role="status"
+                    aria-live="polite"
+                    aria-label="Candidate declined"
+                  >
+                    <div class="declined-status-card declined-status-card--embedded">
+                      <div class="declined-status-card__badge">
+                        <span class="declined-status-card__badge-icon" aria-hidden="true">
+                          <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">
+                            <path
+                              d="M3 3l6 6M9 3l-6 6"
+                              fill="none"
+                              stroke="#ffffff"
+                              stroke-width="1.75"
+                              stroke-linecap="round"
+                            />
+                          </svg>
+                        </span>
+                        <span class="declined-status-card__badge-label">Declined</span>
+                      </div>
+                      <p class="declined-status-card__copy" id="recruiterDeclinedCopy"></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="interested-timeline hidden" id="interestedTimelineSection">
+              <div class="date-divider" aria-hidden="true">
+                <span class="date-divider__line"></span>
+                <span class="date-divider__label">Today</span>
+                <span class="date-divider__line"></span>
+              </div>
+              <div
+                class="message-thread-block message-thread-block--candidate-msg"
+                id="recruiterInterestedModule"
+                role="status"
+                aria-live="polite"
+                aria-hidden="true"
+                aria-label="Candidate interested"
+              >
+                <div class="message-thread-block__inner">
+                  <div class="message-card__avatar message-card__avatar--photo" aria-hidden="true">
+                    <svg class="message-card__avatar-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                      <path
+                        fill="#595959"
+                        d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="message-thread-block__content message-thread-block__content--candidate-msg">
+                    <div class="message-card__sender">
+                      <span class="message-card__peer" id="interestedResponseSenderName">Candidate</span>
+                      <span class="message-card__dot" aria-hidden="true">•</span>
+                      <span class="message-card__time">9:12 am</span>
+                    </div>
+                    <div class="candidate-response-bubble">
+                      <div class="interested-status-card interested-status-card--embedded">
+                        <div class="interested-status-card__badge">
+                          <span class="interested-status-card__badge-icon" aria-hidden="true">
+                            <svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true">
+                              <path
+                                d="M1 5l3.5 3.5L11 1"
+                                fill="none"
+                                stroke="#ffffff"
+                                stroke-width="1.75"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              />
+                            </svg>
+                          </span>
+                          <span class="interested-status-card__badge-label">Interested</span>
+                        </div>
+                        <p class="interested-status-card__copy" id="recruiterInterestedCopy"></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="schedule-interview-nudge hidden"
+              id="scheduleInterviewNudge"
+              role="region"
+              aria-label="Interview scheduling reminder"
+            >
+              <button
+                type="button"
+                class="schedule-interview-nudge__close"
+                id="scheduleInterviewNudgeClose"
+                aria-label="Dismiss reminder"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                  />
+                </svg>
+              </button>
+              <div class="schedule-interview-nudge__row">
+                <div class="schedule-interview-nudge__icon" aria-hidden="true">
+                  <span class="schedule-interview-nudge__icon-letter">i</span>
+                </div>
+                <div class="schedule-interview-nudge__body">
+                  <p class="schedule-interview-nudge__text" id="scheduleInterviewNudgeText"></p>
+                  <button type="button" class="btn btn--primary schedule-interview-nudge__cta" id="scheduleInterviewNudgeCta">
+                    Schedule an interview
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="actions actions--inline" id="actionBar"></div>
+
+            <div class="thread" id="thread" aria-label="Message thread"></div>
+
+            <div
+              class="message-thread-block thread-dynamic-msg hidden"
+              id="recruiterInterviewInviteSent"
+              role="article"
+              aria-label="Interview invitation sent"
+            >
+              <div class="message-thread-block__inner">
+                <div class="message-card__avatar message-card__avatar--photo" aria-hidden="true">
+                  <svg class="message-card__avatar-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path
+                      fill="#595959"
+                      d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
+                    />
+                  </svg>
+                </div>
+                <div class="message-thread-block__content">
+                  <div class="message-card__sender">
+                    <span class="message-card__you">You</span>
+                    <span class="message-card__dot" aria-hidden="true">•</span>
+                    <span class="message-card__time" id="recruiterInterviewInviteTime">10:15 pm</span>
+                  </div>
+                  <div class="message-card__body interview-invite-sent__intro">
+                    <p id="recruiterInterviewInviteBody" class="interview-invite-sent__body-p"></p>
+                  </div>
+                  <div class="interview-invite-card" aria-label="Interview invitation">
+                    <div class="interview-invite-card__pill">
+                      <svg class="interview-invite-card__pill-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          fill="#2557a7"
+                          d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"
+                        />
+                      </svg>
+                      <span class="interview-invite-card__pill-text">Interview invitation</span>
+                    </div>
+                    <h3 class="interview-invite-card__title" id="recruiterInterviewInviteJobTitle">Customer Service Associate</h3>
+                    <p class="interview-invite-card__company" id="recruiterInterviewInviteCompany">Evergreen Delivery Services</p>
+                    <p class="interview-invite-card__location" id="recruiterInterviewInviteLocation">Seattle, WA</p>
+                    <div class="interview-invite-card__rule"></div>
+                    <div class="interview-invite-card__meta">
+                      <div class="interview-invite-card__meta-row">
+                        <svg class="interview-invite-card__meta-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            fill="currentColor"
+                            d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"
+                          />
+                        </svg>
+                        <span>Video interview on Indeed</span>
+                      </div>
+                      <div class="interview-invite-card__meta-row">
+                        <svg class="interview-invite-card__meta-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            fill="currentColor"
+                            d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"
+                          />
+                        </svg>
+                        <span id="recruiterInterviewInviteDurationLabel">30 minutes</span>
+                      </div>
+                    </div>
+                    <button type="button" class="interview-invite-card__edit-btn" id="recruiterEditAvailabilityBtn">
+                      Edit availability
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              id="recruiterInterviewPriorScheduledArchive"
+              class="recruiter-thread-prior-scheduled-archive"
+              aria-label="Prior interview times"
+            ></div>
+
+            <div
+              class="message-thread-block thread-dynamic-msg hidden"
+              id="recruiterInterviewScheduledConfirmation"
+              role="article"
+              aria-label="Interview scheduled confirmation"
+            >
+              <div class="message-thread-block__inner">
+                <div class="message-card__avatar message-card__avatar--photo" aria-hidden="true">
+                  <svg class="message-card__avatar-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path
+                      fill="#595959"
+                      d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
+                    />
+                  </svg>
+                </div>
+                <div class="message-thread-block__content">
+                  <div class="message-card__sender">
+                    <span class="message-card__you">You</span>
+                    <span class="message-card__dot" aria-hidden="true">•</span>
+                    <span class="message-card__time" id="recruiterScheduledConfirmationMsgTime">—</span>
+                  </div>
+                  <div class="interview-scheduled-card" aria-label="Interview scheduled">
+                    <div class="interview-scheduled-card__pill">
+                      <svg class="interview-scheduled-card__pill-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          fill="#137333"
+                          d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"
+                        />
+                      </svg>
+                      <span class="interview-scheduled-card__pill-text" id="recruiterScheduledConfirmationPillText"
+                        >Interview scheduled</span>
+                    </div>
+                    <h3 class="interview-scheduled-card__title" id="recruiterScheduledConfirmationTitle">Video interview</h3>
+                    <div class="interview-scheduled-card__rule"></div>
+                    <div class="interview-scheduled-card__meta">
+                      <div class="interview-scheduled-card__meta-row">
+                        <svg class="interview-scheduled-card__meta-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            fill="currentColor"
+                            d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"
+                          />
+                        </svg>
+                        <span>Video interview on Indeed</span>
+                      </div>
+                      <div class="interview-scheduled-card__meta-row interview-scheduled-card__meta-row--stack">
+                        <svg class="interview-scheduled-card__meta-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            fill="currentColor"
+                            d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"
+                          />
+                        </svg>
+                        <span class="interview-scheduled-card__cal-lines">
+                          <span id="recruiterScheduledConfirmationDate" class="interview-scheduled-card__cal-line"></span>
+                          <span id="recruiterScheduledConfirmationTime" class="interview-scheduled-card__cal-line"></span>
+                        </span>
+                      </div>
+                    </div>
+                    <div class="interview-scheduled-card__actions">
+                      <button
+                        type="button"
+                        class="interview-scheduled-card__btn interview-scheduled-card__btn--primary"
+                        id="recruiterJoinInterviewLobbyBtn"
+                      >
+                        Join interview lobby
+                      </button>
+                      <button
+                        type="button"
+                        class="interview-scheduled-card__btn interview-scheduled-card__btn--secondary"
+                        id="recruiterRescheduleInterviewBtn"
+                      >
+                        Reschedule interview
+                      </button>
+                      <button
+                        type="button"
+                        class="interview-scheduled-card__btn interview-scheduled-card__btn--link"
+                        id="recruiterCancelInterviewBtn"
+                      >
+                        Cancel interview
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="message-thread-block thread-dynamic-msg hidden"
+              id="recruiterCandidateCanceledNotice"
+              role="article"
+              aria-label="Candidate canceled interview notice"
+            >
+              <div class="message-thread-block__inner">
+                <div class="message-card__avatar message-card__avatar--photo" aria-hidden="true">
+                  <svg class="message-card__avatar-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path
+                      fill="#595959"
+                      d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
+                    />
+                  </svg>
+                </div>
+                <div class="message-thread-block__content">
+                  <div class="message-card__sender">
+                    <span class="message-card__peer" id="recruiterCandidateCanceledSenderName">Cindy Garcia</span>
+                    <span class="message-card__dot" aria-hidden="true">•</span>
+                    <span class="message-card__time" id="recruiterCandidateCanceledTime">—</span>
+                  </div>
+                  <div class="candidate-response-bubble">
+                    <div class="recruiter-candidate-canceled-notice">
+                      <div class="recruiter-candidate-canceled-notice__pill">
+                        <svg class="recruiter-candidate-canceled-notice__pill-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            fill="#b3261e"
+                            d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm-3.29-7.71-1.42-1.42L12 13.17l-2.29-2.3-1.42 1.42L10.59 14.6l-2.3 2.29 1.42 1.42L12 16l2.29 2.31 1.42-1.42-2.3-2.29 2.3-2.31z"
+                          />
+                        </svg>
+                        <span class="recruiter-candidate-canceled-notice__pill-text">Canceled</span>
+                      </div>
+                      <p class="recruiter-candidate-canceled-notice__text">You canceled the interview request.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="message-thread-block thread-dynamic-msg hidden"
+              id="recruiterInterviewScheduledCanceled"
+              role="article"
+              aria-label="Interview rescheduled"
+            >
+              <div class="message-thread-block__inner">
+                <div class="message-card__avatar message-card__avatar--photo" aria-hidden="true">
+                  <svg class="message-card__avatar-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path
+                      fill="#595959"
+                      d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
+                    />
+                  </svg>
+                </div>
+                <div class="message-thread-block__content">
+                  <div class="message-card__sender">
+                    <span class="message-card__you">You</span>
+                    <span class="message-card__dot" aria-hidden="true">•</span>
+                    <span class="message-card__time" id="recruiterCanceledScheduledMsgTime">—</span>
+                  </div>
+                  <div class="interview-scheduled-card interview-scheduled-card--rescheduled-prior" aria-label="Interview rescheduled">
+                    <div class="interview-scheduled-card__pill interview-scheduled-card__pill--rescheduled">
+                      <svg class="interview-scheduled-card__pill-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          fill="#5f6368"
+                          d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"
+                        />
+                      </svg>
+                      <span class="interview-scheduled-card__pill-text">Rescheduled</span>
+                    </div>
+                    <h3 class="interview-scheduled-card__title" id="recruiterCanceledScheduledTitle">Video interview</h3>
+                    <div class="interview-scheduled-card__rule"></div>
+                    <div class="interview-scheduled-card__meta">
+                      <div class="interview-scheduled-card__meta-row">
+                        <svg class="interview-scheduled-card__meta-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            fill="currentColor"
+                            d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"
+                          />
+                        </svg>
+                        <span>Video interview on Indeed</span>
+                      </div>
+                      <div class="interview-scheduled-card__meta-row interview-scheduled-card__meta-row--stack">
+                        <svg class="interview-scheduled-card__meta-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            fill="currentColor"
+                            d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"
+                          />
+                        </svg>
+                        <span class="interview-scheduled-card__cal-lines">
+                          <span id="recruiterCanceledScheduledDate" class="interview-scheduled-card__cal-line"></span>
+                          <span id="recruiterCanceledScheduledTime" class="interview-scheduled-card__cal-line"></span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="message-thread-block thread-dynamic-msg hidden"
+              id="recruiterInterviewRescheduleRequest"
+              role="article"
+              aria-label="Reschedule request"
+            >
+              <div class="message-thread-block__inner">
+                <div class="message-card__avatar message-card__avatar--photo" aria-hidden="true">
+                  <svg class="message-card__avatar-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path
+                      fill="#595959"
+                      d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
+                    />
+                  </svg>
+                </div>
+                <div class="message-thread-block__content">
+                  <div class="message-card__sender">
+                    <span class="message-card__you">You</span>
+                    <span class="message-card__dot" aria-hidden="true">•</span>
+                    <span class="message-card__time" id="recruiterRescheduleRequestMsgTime">—</span>
+                  </div>
+                  <div class="interview-reschedule-request-card" aria-label="Reschedule request">
+                    <div class="interview-reschedule-request-card__pill">
+                      <svg class="interview-reschedule-request-card__pill-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          fill="#933b00"
+                          d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"
+                        />
+                      </svg>
+                      <span class="interview-reschedule-request-card__pill-text">Reschedule request</span>
+                    </div>
+                    <h3 class="interview-reschedule-request-card__title" id="recruiterRescheduleRequestJobTitle">Customer Service Associate</h3>
+                    <p class="interview-reschedule-request-card__company" id="recruiterRescheduleRequestCompany">Evergreen Delivery Services</p>
+                    <p class="interview-reschedule-request-card__location" id="recruiterRescheduleRequestLocation">Seattle, WA</p>
+                    <div class="interview-reschedule-request-card__rule"></div>
+                    <div class="interview-reschedule-request-card__meta">
+                      <div class="interview-reschedule-request-card__meta-row">
+                        <svg class="interview-reschedule-request-card__meta-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            fill="currentColor"
+                            d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"
+                          />
+                        </svg>
+                        <span>Video interview on Indeed</span>
+                      </div>
+                      <div class="interview-reschedule-request-card__meta-row">
+                        <svg class="interview-reschedule-request-card__meta-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            fill="currentColor"
+                            d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"
+                          />
+                        </svg>
+                        <span id="recruiterRescheduleRequestDuration">30 minutes</span>
+                      </div>
+                    </div>
+                    <button type="button" class="interview-reschedule-request-card__edit-btn" id="recruiterRescheduleRequestEditBtn">
+                      Edit availability
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="banner banner--inline hidden" id="statusBanner" aria-live="polite"></p>
+          </div>
+
+          <footer class="convo-footer">
+            <div class="convo-footer__lock" id="recruiterLockFooter">
+              <p class="convo-footer__lock-title" id="recruiterLockTitle">Cindy Garcia has not responded yet.</p>
+              <p class="convo-footer__lock-sub" id="recruiterLockSub">
+                You will be able to message them once they confirm their interest.
+              </p>
+            </div>
+            <div class="composer composer--recruiter hidden" id="recruiterComposer">
+              <div class="composer__toolbar">
+                <button type="button" class="composer__chip composer__chip--with-icon" id="openScheduleModalInviteBtn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"
+                    />
+                  </svg>
+                  Invite
+                </button>
+              </div>
+              <div class="composer__row">
+                <label for="composerInput" class="sr-only">Message</label>
+                <textarea
+                  id="composerInput"
+                  class="composer__textarea"
+                  rows="2"
+                  placeholder="Type your message here."
+                  autocomplete="off"
+                ></textarea>
+                <button id="sendBtn" type="button" class="composer__send" aria-label="Send message">
+                  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </footer>
+        </section>
+
+        <aside class="resume-rail" aria-label="Candidate resume">
+          <h3 class="resume-rail__heading">Resume</h3>
+          <div class="resume-rule"></div>
+          <div class="resume-entry">
+            <svg class="resume-entry__icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="#2d2d2d"
+                d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"
+              />
+            </svg>
+            <div class="resume-entry__body">
+              <p class="resume-entry__title">Customer Service Representative</p>
+              <p class="resume-entry__sub">Amazon</p>
+              <p class="resume-entry__dates">December 2015 – Present</p>
+            </div>
+          </div>
+          <div class="resume-entry">
+            <svg class="resume-entry__icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="#2d2d2d"
+                d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"
+              />
+            </svg>
+            <div class="resume-entry__body">
+              <p class="resume-entry__title">Customer Service Agent</p>
+              <p class="resume-entry__sub">AGreatCompany</p>
+              <p class="resume-entry__dates">June 2013 – November 2015</p>
+            </div>
+          </div>
+          <div class="resume-entry">
+            <svg class="resume-entry__icon resume-entry__icon--edu" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="#2d2d2d"
+                d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"
+              />
+            </svg>
+            <div class="resume-entry__body">
+              <p class="resume-entry__title">Bachelor’s in Political Science</p>
+              <p class="resume-entry__sub">University of Washington</p>
+            </div>
+          </div>
+          <button type="button" class="resume-rail__link" id="openResumeModalBtn">View full resume</button>
+          <div class="resume-spot">
+            <div class="resume-spot__illo" aria-hidden="true">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                <rect x="8" y="6" width="28" height="36" rx="2" fill="#EEF1FE" stroke="#D4D2D0" />
+                <circle cx="22" cy="16" r="5" fill="#D4D2D0" />
+                <rect x="14" y="24" width="16" height="2" rx="1" fill="#D4D2D0" />
+                <rect x="14" y="29" width="22" height="2" rx="1" fill="#D4D2D0" />
+              </svg>
+            </div>
+            <p class="resume-spot__text">This candidate was discovered with Indeed Resume.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="prototype-dock" id="prototypeDock" aria-label="Prototype controls">
+      <span class="prototype-dock__label">Toggle between prototypes</span>
+      <div class="role-toggle" role="group" aria-label="Role switcher">
+        <button id="roleRecruiter" class="role-btn active" type="button" data-role="recruiter">Recruiter</button>
+        <button id="roleCandidate" class="role-btn" type="button" data-role="candidate">Candidate</button>
+      </div>
+    </div>
+
+    <div id="candidateApp" class="candidate-app hidden" data-view="candidate">
+      <header class="candidate-mobile-header">
+        <div class="candidate-mobile-header__center">
+          <div class="candidate-mobile-header__name" id="candidateHeaderRecruiterName">Alex Wong</div>
+          <div class="candidate-mobile-header__company" id="candidateHeaderCompany">Wavewood</div>
+        </div>
+      </header>
+      <main class="candidate-shell">
+        <div id="candidateLanding" class="candidate-landing" aria-label="Conversation">
+          <div class="candidate-date-divider" aria-hidden="true">
+            <span class="candidate-date-divider__line"></span>
+            <span class="candidate-date-divider__label">Today</span>
+            <span class="candidate-date-divider__line"></span>
+          </div>
+          <p class="candidate-system-notice">
+            <span id="candidateConnectNoticeName">Alex</span> connected with you based on your
+            <a href="#" class="candidate-system-notice__link" id="candidateResumeLink">resume on Indeed</a>.
+          </p>
+          <article class="candidate-incoming-msg">
+            <div class="candidate-incoming-msg__avatar" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="#595959"
+                  d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
+                />
+              </svg>
+            </div>
+            <div class="candidate-incoming-msg__main">
+              <div class="candidate-incoming-msg__meta">
+                <span class="candidate-incoming-msg__name" id="candidateLandingRecruiterLine">Alex Wong</span>
+                <span class="candidate-incoming-msg__dot" aria-hidden="true">·</span>
+                <time class="candidate-incoming-msg__time" id="candidateLandingMsgTime">3:48 PM</time>
+              </div>
+              <p class="candidate-incoming-msg__text" id="candidateLandingOutreachBody"></p>
+            </div>
+          </article>
+          <section class="candidate-job-card" aria-labelledby="candidateJobCardTitle">
+            <h2 class="candidate-job-card__title" id="candidateJobCardTitle">Customer Service Associate</h2>
+            <p class="candidate-job-card__company" id="candidateJobCardCompany">Evergreen Delivery Services</p>
+            <p class="candidate-job-card__location" id="candidateJobCardLocation">Seattle, WA</p>
+            <div class="candidate-job-card__rule" role="presentation"></div>
+            <div class="candidate-job-card__desc">
+              <p class="candidate-job-card__teaser" id="candidateJobCardTeaser"></p>
+              <div class="candidate-job-card__full hidden" id="candidateJobCardFull"></div>
+              <button type="button" class="job-card__more" data-open-job-desc-modal>
+                View full description
+              </button>
+            </div>
+            <div class="candidate-job-card__rule" role="presentation"></div>
+            <div class="candidate-job-card__actions" id="candidateJobCardActions">
+              <button type="button" class="candidate-job-card__btn candidate-job-card__btn--primary" id="candidateConfirmInterestBtn">
+                Confirm my interest
+              </button>
+              <button type="button" class="candidate-job-card__btn candidate-job-card__btn--secondary" id="candidateDeclineInterestBtn">
+                Decline
+              </button>
+            </div>
+          </section>
+          <section class="thread thread--candidate hidden" id="candidateLandingThread" aria-label="Message thread"></section>
+        </div>
+
+        <div id="candidateConversation" class="candidate-conversation hidden">
+          <section class="status-panel">
+            <span class="chip" id="statusChipCandidate">Status: Awaiting</span>
+            <span class="timestamp" id="statusTimestampCandidate">Last updated: --</span>
+          </section>
+          <section class="banner" id="statusBannerCandidate" aria-live="polite">Respond to the recruiter.</section>
+          <section class="actions" id="actionBarCandidate"></section>
+          <section class="thread thread--candidate" id="threadCandidate" aria-label="Message thread"></section>
+        </div>
+        <footer class="composer candidate-shell__composer-sticky hidden" id="candidateStickyComposer">
+          <label for="composerInputCandidate" class="sr-only">Message</label>
+          <textarea
+            id="composerInputCandidate"
+            class="candidate-composer__textarea"
+            placeholder="Write your message"
+            rows="3"
+          ></textarea>
+          <div class="candidate-composer__actions">
+            <button id="sendBtnCandidate" class="candidate-composer__send" type="button">Send</button>
+          </div>
+        </footer>
+      </main>
+
+      <div
+        class="resume-modal-backdrop candidate-schedule-interview-backdrop hidden"
+        id="candidateScheduleInterviewBackdrop"
+        aria-hidden="true"
+      >
+        <div
+          class="resume-modal candidate-schedule-interview"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="candidateScheduleInterviewTitle"
+        >
+          <header class="resume-modal__header">
+            <h2 id="candidateScheduleInterviewTitle" class="resume-modal__title">Schedule this interview</h2>
+            <button
+              type="button"
+              class="resume-modal__close"
+              id="candidateScheduleInterviewCloseBtn"
+              aria-label="Close schedule interview"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                />
+              </svg>
+            </button>
+          </header>
+          <div class="candidate-schedule-interview__main">
+            <div class="candidate-schedule-interview__scroll" id="candidateScheduleInterviewScroll">
+              <div class="candidate-schedule-interview__select-block" id="candidateScheduleInterviewSelectBlock">
+                <p class="candidate-schedule-interview__select-title">Select a time</p>
+                <p class="candidate-schedule-interview__tz" id="candidateScheduleInterviewTz"></p>
+              </div>
+              <div class="candidate-schedule-interview__date-row">
+                <span class="candidate-schedule-interview__cal-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      fill="#2557a7"
+                      d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"
+                    />
+                  </svg>
+                </span>
+                <div id="candidateScheduleInterviewDates" class="candidate-schedule-interview__dates"></div>
+              </div>
+              <h3 id="candidateScheduleInterviewDayHeading" class="candidate-schedule-interview__day-heading"></h3>
+              <div id="candidateScheduleInterviewEmpty" class="candidate-schedule-interview__empty hidden" role="status">
+                No interview times are available. Ask the recruiter to send updated availability.
+              </div>
+              <div
+                id="candidateScheduleInterviewSlots"
+                class="candidate-schedule-interview__slots"
+                role="radiogroup"
+                aria-labelledby="candidateScheduleInterviewDayHeading"
+              ></div>
+              <div id="candidateScheduleInterviewSummary" class="candidate-schedule-interview__summary hidden">
+                <div class="candidate-schedule-interview__summary-inner">
+                  <span class="candidate-schedule-interview__summary-cal" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <path
+                        fill="#767676"
+                        d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"
+                      />
+                    </svg>
+                  </span>
+                  <div class="candidate-schedule-interview__summary-text">
+                    <p class="candidate-schedule-interview__summary-label">You have selected:</p>
+                    <p class="candidate-schedule-interview__summary-date" id="candidateScheduleInterviewSummaryDate"></p>
+                    <p class="candidate-schedule-interview__summary-time" id="candidateScheduleInterviewSummaryTime"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <footer class="candidate-schedule-interview__footer">
+              <button type="button" class="btn btn--primary candidate-schedule-interview__continue" id="candidateScheduleInterviewContinueBtn">
+                Continue
+              </button>
+            </footer>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="resume-modal-backdrop decline-opportunity-modal-backdrop hidden"
+        id="declineOpportunityModalBackdrop"
+        aria-hidden="true"
+      >
+        <div
+          class="resume-modal decline-opportunity-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="declineOpportunityModalTitle"
+          aria-describedby="declineOpportunityModalDesc"
+        >
+          <header class="resume-modal__header">
+            <div class="resume-modal__head-text">
+              <h2 id="declineOpportunityModalTitle" class="resume-modal__title">Decline this opportunity?</h2>
+              <p id="declineOpportunityModalDesc" class="decline-opportunity-modal__subtext">
+                By declining this opportunity, you will not be able to chat with this recruiter.
+              </p>
+            </div>
+            <button
+              type="button"
+              class="resume-modal__close"
+              id="declineOpportunityModalCloseBtn"
+              aria-label="Close"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                />
+              </svg>
+            </button>
+          </header>
+          <form class="decline-opportunity-modal__form" id="declineOpportunityForm" novalidate>
+            <div class="decline-opportunity-modal__scroll">
+              <fieldset class="decline-opportunity-modal__fieldset">
+                <legend class="decline-opportunity-modal__legend">Select a reason</legend>
+                <label class="decline-opportunity-modal__option">
+                  <input type="radio" name="declineOpportunityReason" value="not-looking" data-reason-label="I'm not actively looking for a job." />
+                  <span class="decline-opportunity-modal__option-text">I'm not actively looking for a job.</span>
+                </label>
+                <label class="decline-opportunity-modal__option">
+                  <input type="radio" name="declineOpportunityReason" value="location" data-reason-label="Job location is not a good fit." />
+                  <span class="decline-opportunity-modal__option-text">Job location is not a good fit.</span>
+                </label>
+                <label class="decline-opportunity-modal__option">
+                  <input type="radio" name="declineOpportunityReason" value="industry" data-reason-label="Industry is not a good fit." />
+                  <span class="decline-opportunity-modal__option-text">Industry is not a good fit.</span>
+                </label>
+                <label class="decline-opportunity-modal__option">
+                  <input type="radio" name="declineOpportunityReason" value="company" data-reason-label="Company is not a good fit." />
+                  <span class="decline-opportunity-modal__option-text">Company is not a good fit.</span>
+                </label>
+                <label class="decline-opportunity-modal__option">
+                  <input type="radio" name="declineOpportunityReason" value="position" data-reason-label="Position is not a good fit." />
+                  <span class="decline-opportunity-modal__option-text">Position is not a good fit.</span>
+                </label>
+                <label class="decline-opportunity-modal__option">
+                  <input
+                    type="radio"
+                    name="declineOpportunityReason"
+                    value="spam"
+                    data-reason-label="Job post appears to be fake/spam"
+                  />
+                  <span class="decline-opportunity-modal__option-text">Job post appears to be fake/spam</span>
+                </label>
+                <label class="decline-opportunity-modal__option">
+                  <input
+                    type="radio"
+                    name="declineOpportunityReason"
+                    value="salary"
+                    data-reason-label="Salary for the job does not meet my expectations"
+                  />
+                  <span class="decline-opportunity-modal__option-text">Salary for the job does not meet my expectations</span>
+                </label>
+                <label class="decline-opportunity-modal__option">
+                  <input type="radio" name="declineOpportunityReason" value="other" data-reason-label="Other" />
+                  <span class="decline-opportunity-modal__option-text">Other. Please specify in comments</span>
+                </label>
+              </fieldset>
+              <div class="decline-opportunity-modal__rule" role="presentation"></div>
+              <div class="decline-opportunity-modal__comments-block">
+                <label class="decline-opportunity-modal__comments-label" for="declineOpportunityComments">Comments</label>
+                <textarea
+                  id="declineOpportunityComments"
+                  class="decline-opportunity-modal__textarea"
+                  rows="4"
+                  maxlength="500"
+                  placeholder="Add any details (optional)"
+                  autocomplete="off"
+                ></textarea>
+                <p class="decline-opportunity-modal__count" id="declineOpportunityCommentsCount" aria-live="polite">0 / 500</p>
+              </div>
+            </div>
+            <footer class="decline-opportunity-modal__footer">
+              <div class="decline-opportunity-modal__actions">
+                <button type="submit" class="btn btn--primary decline-opportunity-modal__btn-primary" id="declineOpportunitySubmitBtn">
+                  Decline opportunity
+                </button>
+                <button type="button" class="btn btn--secondary decline-opportunity-modal__btn-secondary" id="declineOpportunityCancelBtn">
+                  Cancel
+                </button>
+              </div>
+            </footer>
+          </form>
+        </div>
+      </div>
+    </div>
+
+      <div
+        class="resume-modal-backdrop candidate-cancel-interview-backdrop hidden"
+        id="candidateCancelInterviewBackdrop"
+        aria-hidden="true"
+      >
+        <div
+          class="resume-modal candidate-cancel-interview"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="candidateCancelInterviewTitle"
+        >
+          <header class="resume-modal__header">
+            <h2 id="candidateCancelInterviewTitle" class="resume-modal__title">Cancel this interview</h2>
+            <button
+              type="button"
+              class="resume-modal__close"
+              id="candidateCancelInterviewCloseBtn"
+              aria-label="Close cancel interview"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                />
+              </svg>
+            </button>
+          </header>
+          <form class="candidate-cancel-interview__form" id="candidateCancelInterviewForm" novalidate>
+            <div class="candidate-cancel-interview__scroll">
+              <div class="candidate-cancel-interview__summary">
+                <div class="candidate-cancel-interview__summary-row">
+                  <svg class="candidate-cancel-interview__summary-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"
+                    />
+                  </svg>
+                  <div class="candidate-cancel-interview__summary-text">
+                    <p class="candidate-cancel-interview__summary-date" id="candidateCancelInterviewDate">—</p>
+                    <p class="candidate-cancel-interview__summary-time" id="candidateCancelInterviewTime">—</p>
+                    <p class="candidate-cancel-interview__summary-tz" id="candidateCancelInterviewTz">—</p>
+                  </div>
+                </div>
+                <div class="candidate-cancel-interview__summary-row">
+                  <svg class="candidate-cancel-interview__summary-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"
+                    />
+                  </svg>
+                  <p class="candidate-cancel-interview__summary-line">This will be a virtual interview on Indeed</p>
+                </div>
+              </div>
+
+              <div class="candidate-cancel-interview__rule" role="presentation"></div>
+
+              <fieldset class="candidate-cancel-interview__fieldset">
+                <legend class="candidate-cancel-interview__legend">Select a reason</legend>
+                <p class="candidate-cancel-interview__sub">
+                  Your answer will not be shared with the employer
+                </p>
+                <label class="candidate-cancel-interview__option">
+                  <input type="radio" name="candidateCancelInterviewReason" value="not-interested" />
+                  <span class="candidate-cancel-interview__option-text">I'm no longer interested in this job</span>
+                </label>
+                <label class="candidate-cancel-interview__option">
+                  <input type="radio" name="candidateCancelInterviewReason" value="accepted" />
+                  <span class="candidate-cancel-interview__option-text">I accepted another position</span>
+                </label>
+                <label class="candidate-cancel-interview__option">
+                  <input type="radio" name="candidateCancelInterviewReason" value="too-far" />
+                  <span class="candidate-cancel-interview__option-text">The location is too far away</span>
+                </label>
+                <label class="candidate-cancel-interview__option">
+                  <input type="radio" name="candidateCancelInterviewReason" value="suspicious" />
+                  <span class="candidate-cancel-interview__option-text">Suspicious content from the employer</span>
+                </label>
+                <label class="candidate-cancel-interview__option">
+                  <input type="radio" name="candidateCancelInterviewReason" value="other" />
+                  <span class="candidate-cancel-interview__option-text">Other</span>
+                </label>
+              </fieldset>
+
+              <div class="candidate-cancel-interview__rule" role="presentation"></div>
+
+              <div class="candidate-cancel-interview__comments-block">
+                <h3 class="candidate-cancel-interview__comments-title">Add a note for the employer</h3>
+                <p class="candidate-cancel-interview__comments-sub">Helper text</p>
+                <label class="sr-only" for="candidateCancelInterviewComments">Placeholder text</label>
+                <textarea
+                  id="candidateCancelInterviewComments"
+                  class="candidate-cancel-interview__textarea"
+                  rows="4"
+                  maxlength="500"
+                  placeholder="Placeholder text"
+                  autocomplete="off"
+                ></textarea>
+                <p class="candidate-cancel-interview__count" id="candidateCancelInterviewCommentsCount" aria-live="polite">0 / 500</p>
+              </div>
+            </div>
+            <footer class="candidate-cancel-interview__footer">
+              <div class="candidate-cancel-interview__actions">
+                <button type="submit" class="btn btn--primary candidate-cancel-interview__btn-primary" id="candidateCancelInterviewSubmitBtn">
+                  Cancel interview
+                </button>
+                <button type="button" class="btn btn--secondary candidate-cancel-interview__btn-secondary" id="candidateCancelInterviewRescheduleBtn">
+                  Reschedule interview
+                </button>
+              </div>
+            </footer>
+          </form>
+        </div>
+      </div>
+
+    <div class="job-desc-modal-backdrop hidden" id="jobDescModalBackdrop" aria-hidden="true">
+      <div
+        class="job-desc-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="jobDescModalHeaderTitle"
+      >
+        <header class="job-desc-modal__header">
+          <h2 id="jobDescModalHeaderTitle" class="job-desc-modal__header-title">Job description</h2>
+          <button type="button" class="job-desc-modal__close" id="jobDescModalCloseBtn" aria-label="Close job description">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+              />
+            </svg>
+          </button>
+        </header>
+        <div class="job-desc-modal__body">
+          <div class="job-desc-modal__summary">
+            <h3 class="job-desc-modal__job-title" id="jobDescModalJobTitle">Customer Service Associate</h3>
+            <p class="job-desc-modal__company" id="jobDescModalCompany">Evergreen Delivery Services</p>
+            <p class="job-desc-modal__location" id="jobDescModalLocation">Seattle, WA</p>
+            <div class="job-desc-modal__rule job-desc-modal__rule--after-summary" role="presentation"></div>
+            <div class="job-card__tags job-desc-modal__card-tags">
+              <span class="job-tag job-tag--solid">
+                <svg class="job-tag__icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"
+                  />
+                </svg>
+                <span id="jobDescModalTagPayLabel">From $15.60 per hour</span>
+              </span>
+              <span class="job-tag job-tag--solid">
+                <svg class="job-tag__icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"
+                  />
+                </svg>
+                <span id="jobDescModalTagScheduleLabel">Full-time</span>
+              </span>
+            </div>
+            <div class="job-card__details job-desc-modal__card-details">
+              <p id="jobDescModalDetail0">Position: Warehouse Team Member (Full-Time)</p>
+              <p id="jobDescModalDetail1">Location: Kent, Washington 98101, USA</p>
+              <p id="jobDescModalDetail2">Pay Rate: {$15.80-$19.75/hr.}</p>
+              <p id="jobDescModalDetail3">• Base pay is $15.80/hr. Earn additional $2.00/hr. through 4/30/2020</p>
+            </div>
+            <div class="job-desc-modal__rule job-desc-modal__rule--before-narrative" role="presentation"></div>
+          </div>
+          <div
+            id="jobDescModalNarrative"
+            class="job-desc-modal__narrative"
+            aria-label="Full job description"
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="resume-modal-backdrop hidden" id="cancelInterviewConfirmBackdrop" aria-hidden="true">
+      <div
+        class="resume-modal cancel-interview-confirm-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cancelInterviewConfirmTitle"
+        aria-describedby="cancelInterviewConfirmDesc"
+      >
+        <header class="resume-modal__header">
+          <div class="resume-modal__head-text">
+            <h2 id="cancelInterviewConfirmTitle" class="resume-modal__title">Cancel interview with Cindy Garcia?</h2>
+            <p id="cancelInterviewConfirmDesc" class="cancel-interview-confirm-modal__desc">
+              We’ll notify the candidate on your behalf.
+            </p>
+          </div>
+          <button type="button" class="resume-modal__close" id="cancelInterviewConfirmCloseBtn" aria-label="Close">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+              />
+            </svg>
+          </button>
+        </header>
+        <footer class="cancel-interview-confirm-modal__footer">
+          <button type="button" class="btn btn--secondary" id="cancelInterviewConfirmKeepBtn">No, keep interview</button>
+          <button type="button" class="btn cancel-interview-confirm-modal__btn-danger" id="cancelInterviewConfirmYesBtn">
+            Yes, cancel interview
+          </button>
+        </footer>
+      </div>
+    </div>
+
+    <div class="resume-modal-backdrop hidden" id="resumeModalBackdrop" aria-hidden="true">
+      <div
+        class="resume-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="resumeModalTitle"
+        aria-describedby="resumeModalDesc"
+      >
+        <header class="resume-modal__header">
+          <div class="resume-modal__head-text">
+            <h2 id="resumeModalTitle" class="resume-modal__title">Resume</h2>
+            <p id="resumeModalDesc" class="resume-modal__candidate">Cindy Garcia</p>
+          </div>
+          <button type="button" class="resume-modal__close" id="resumeModalCloseBtn" aria-label="Close resume">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+              />
+            </svg>
+          </button>
+        </header>
+        <div class="resume-modal__body">
+          <section class="resume-modal__section">
+            <h3 class="resume-modal__section-title">Professional summary</h3>
+            <p class="resume-modal__p">
+              Customer service professional with 10+ years of experience in high-volume retail and e-commerce support.
+              Skilled at de-escalation, order resolution, and maintaining quality metrics in fast-paced environments.
+            </p>
+          </section>
+          <div class="resume-modal__rule"></div>
+          <section class="resume-modal__section">
+            <h3 class="resume-modal__section-title">Work experience</h3>
+            <article class="resume-modal__job">
+              <h4 class="resume-modal__job-title">Customer Service Representative</h4>
+              <p class="resume-modal__job-meta">Amazon · Seattle, WA</p>
+              <p class="resume-modal__job-dates">December 2015 – Present</p>
+              <ul class="resume-modal__bullets">
+                <li>Resolved customer inquiries via phone, chat, and email in a metric-driven contact center.</li>
+                <li>Maintained CSAT above team average; recognized for quality and handle-time consistency.</li>
+                <li>Trained new hires on policy, tools, and tone guidelines.</li>
+              </ul>
+            </article>
+            <article class="resume-modal__job">
+              <h4 class="resume-modal__job-title">Customer Service Agent</h4>
+              <p class="resume-modal__job-meta">AGreatCompany · Remote</p>
+              <p class="resume-modal__job-dates">June 2013 – November 2015</p>
+              <ul class="resume-modal__bullets">
+                <li>Handled billing and account updates for B2C subscribers.</li>
+                <li>Documented cases in CRM and escalated complex issues per playbook.</li>
+              </ul>
+            </article>
+          </section>
+          <div class="resume-modal__rule"></div>
+          <section class="resume-modal__section">
+            <h3 class="resume-modal__section-title">Education</h3>
+            <p class="resume-modal__p">
+              <strong class="resume-modal__strong">Bachelor’s in Political Science</strong><br />
+              University of Washington
+            </p>
+          </section>
+          <div class="resume-modal__rule"></div>
+          <section class="resume-modal__section">
+            <h3 class="resume-modal__section-title">Skills</h3>
+            <div class="resume-modal__tags">
+              <span class="resume-modal__tag">Customer support</span>
+              <span class="resume-modal__tag">CRM</span>
+              <span class="resume-modal__tag">De-escalation</span>
+              <span class="resume-modal__tag">Order management</span>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone-details-modal-backdrop hidden" id="phoneDetailsModalBackdrop" aria-hidden="true">
+      <div
+        class="phone-details-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="phoneDetailsModalTitle"
+        aria-describedby="phoneDetailsModalDesc"
+      >
+        <header class="phone-details-modal__header">
+          <div class="phone-details-modal__head-text">
+            <h2 id="phoneDetailsModalTitle" class="phone-details-modal__header-title">Phone details</h2>
+            <p id="phoneDetailsModalCandidate" class="phone-details-modal__candidate">Cindy Garcia</p>
+          </div>
+          <button type="button" class="phone-details-modal__close" id="phoneDetailsModalCloseBtn" aria-label="Close phone details">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+              />
+            </svg>
+          </button>
+        </header>
+        <div class="phone-details-modal__body">
+          <p id="phoneDetailsModalDesc" class="sr-only">Phone numbers on file for this candidate.</p>
+          <div id="phoneDetailsModalList" class="phone-details-modal__list"></div>
+        </div>
+        <footer class="phone-details-modal__footer">
+          <button type="button" class="btn btn--primary" id="phoneDetailsModalDoneBtn">Close</button>
+        </footer>
+      </div>
+    </div>
+
+    <div class="schedule-modal-backdrop hidden" id="scheduleModalBackdrop" aria-hidden="true">
+      <div
+        class="schedule-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="scheduleModalTitle"
+        aria-describedby="scheduleModalDesc"
+      >
+        <header class="schedule-modal__header">
+          <div class="schedule-modal__title-wrap">
+            <span class="schedule-modal__title-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24">
+                <path
+                  fill="currentColor"
+                  d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"
+                />
+              </svg>
+            </span>
+            <h2 id="scheduleModalTitle" class="schedule-modal__title">Schedule with Cindy</h2>
+          </div>
+          <button type="button" class="schedule-modal__close" id="scheduleModalCloseBtn" aria-label="Close">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+              />
+            </svg>
+          </button>
+        </header>
+        <p id="scheduleModalDesc" class="sr-only">
+          Choose interview format, add a message, and share availability to send an interview request.
+        </p>
+        <div class="schedule-modal__body">
+          <div class="schedule-modal__col schedule-modal__col--form">
+            <div class="schedule-modal__row2">
+              <div class="schedule-modal__field">
+                <label class="schedule-modal__label" for="scheduleModalFormat">
+                  Format <span class="schedule-modal__req" aria-hidden="true">*</span>
+                </label>
+                <div class="schedule-modal__select-wrap">
+                  <span class="schedule-modal__select-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+                  </span>
+                  <select id="scheduleModalFormat" class="schedule-modal__select">
+                    <option value="video" selected>Video</option>
+                    <option value="phone">Phone</option>
+                    <option value="in_person">In person</option>
+                  </select>
+                </div>
+              </div>
+              <div class="schedule-modal__field">
+                <label class="schedule-modal__label" for="scheduleModalDuration">
+                  Duration <span class="schedule-modal__req" aria-hidden="true">*</span>
+                </label>
+                <select id="scheduleModalDuration" class="schedule-modal__select">
+                  <option value="30" selected>30 minutes</option>
+                  <option value="45">45 minutes</option>
+                  <option value="60">60 minutes</option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset class="schedule-modal__fieldset">
+              <legend class="schedule-modal__legend">Video call options</legend>
+              <label class="schedule-modal__radio schedule-modal__radio--stack">
+                <input type="radio" name="scheduleVideoOption" value="indeed" checked />
+                <span class="schedule-modal__radio-body">
+                  <span class="schedule-modal__radio-label">Indeed video call</span>
+                  <span class="schedule-modal__badge">Recommended</span>
+                </span>
+              </label>
+              <p class="schedule-modal__hint">
+                No need to download software or import your own links. We’ll send a video link to you and your candidate
+                when the interview is confirmed.
+              </p>
+              <label class="schedule-modal__radio">
+                <input type="radio" name="scheduleVideoOption" value="third_party" />
+                <span class="schedule-modal__radio-label">Third-party video conferencing</span>
+              </label>
+            </fieldset>
+
+            <div class="schedule-modal__field">
+              <label class="schedule-modal__label" for="scheduleModalMessage">
+                Message to <span id="scheduleModalMessageToName">Cindy</span>
+                <span class="schedule-modal__req" aria-hidden="true">*</span>
+              </label>
+              <textarea id="scheduleModalMessage" class="schedule-modal__textarea" rows="5" placeholder=""></textarea>
+            </div>
+
+            <div class="schedule-modal__field">
+              <label class="schedule-modal__label" for="scheduleModalTeamEmails">Add hiring team members</label>
+              <input
+                id="scheduleModalTeamEmails"
+                type="text"
+                class="schedule-modal__input"
+                placeholder="name@company.com, name2@company.com"
+                autocomplete="off"
+              />
+              <p class="schedule-modal__sub">Enter one or more emails separated by a comma.</p>
+            </div>
+          </div>
+
+          <div class="schedule-modal__divider" aria-hidden="true"></div>
+
+          <div class="schedule-modal__col schedule-modal__col--calendar">
+            <h2 class="schedule-modal__calendar-title" id="scheduleModalCalendarTitle">Share your availability</h2>
+            <div class="schedule-modal__info-banner">
+              <span class="schedule-modal__info-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+              </span>
+              <p class="schedule-modal__info-text">
+                You are sharing <strong id="scheduleModalOpeningCount">0</strong> 30-minute openings.
+              </p>
+            </div>
+            <div class="schedule-modal__cal-toolbar">
+              <button type="button" class="schedule-modal__icon-btn" id="scheduleModalWeekPrevBtn" aria-label="Previous week">
+                <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+              </button>
+              <span class="schedule-modal__week-label" id="scheduleModalWeekLabel">Week of this week</span>
+              <button type="button" class="schedule-modal__icon-btn" id="scheduleModalWeekNextBtn" aria-label="Next week">
+                <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+              </button>
+            </div>
+            <div class="schedule-modal__cal-legend">
+              <span><span class="schedule-modal__dot schedule-modal__dot--avail"></span> You’re offering</span>
+              <span><span class="schedule-modal__dot schedule-modal__dot--na"></span> Not available</span>
+              <span><span class="schedule-modal__dot schedule-modal__dot--busy"></span> Busy (linked calendar)</span>
+            </div>
+            <div class="schedule-modal__grid-scroll">
+              <div class="schedule-modal__grid" role="grid" aria-label="Sample availability">
+                <div class="schedule-modal__g-corner"></div>
+                <div class="schedule-modal__g-head">Sun<br />28</div>
+                <div class="schedule-modal__g-head">Mon<br />1</div>
+                <div class="schedule-modal__g-head">Tue<br />2</div>
+                <div class="schedule-modal__g-head">Wed<br />3</div>
+                <div class="schedule-modal__g-head">Thu<br />4</div>
+                <div class="schedule-modal__g-head">Fri<br />5</div>
+                <div class="schedule-modal__g-head">Sat<br />6</div>
+                <div class="schedule-modal__g-time">8:00 AM EST</div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot schedule-modal__g-slot--busy"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot schedule-modal__g-slot--busy"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-time">9:00 AM EST</div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot schedule-modal__g-slot--busy"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-time">10:00 AM EST</div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot schedule-modal__g-slot--busy"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-time">11:00 AM EST</div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot schedule-modal__g-slot--busy"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-time">12:00 PM EST</div>
+                <div class="schedule-modal__g-slot schedule-modal__g-slot--busy"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot schedule-modal__g-slot--busy"></div>
+                <div class="schedule-modal__g-time">1:00 PM EST</div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-time">2:00 PM EST</div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot schedule-modal__g-slot--busy"></div>
+                <div class="schedule-modal__g-slot"></div>
+                <div class="schedule-modal__g-slot"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="schedule-modal__footer">
+          <button type="button" class="btn btn--secondary" id="scheduleModalCancelBtn">Cancel</button>
+          <button type="button" class="btn btn--primary schedule-modal__send" id="scheduleModalSendBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+            Send interview request
+          </button>
+        </footer>
+      </div>
+    </div>
 
     <div class="modal-backdrop hidden" id="declineModalBackdrop">
       <div
@@ -54,14 +1726,50 @@
         <label for="declineReason">Reason</label>
         <select id="declineReason">
           <option value="">Choose a reason</option>
+          <option value="Location mismatch">Location mismatch</option>
           <option value="Not a fit for role">Not a fit for role</option>
           <option value="Compensation mismatch">Compensation mismatch</option>
           <option value="Already accepted another offer">Already accepted another offer</option>
         </select>
         <div class="modal-actions">
-          <button id="cancelDeclineBtn">Cancel</button>
-          <button id="confirmDeclineBtn">Confirm decline</button>
+          <button id="cancelDeclineBtn" type="button">Cancel</button>
+          <button id="confirmDeclineBtn" type="button">Confirm decline</button>
         </div>
+      </div>
+    </div>
+
+    <div
+      id="availabilityToast"
+      class="availability-toast hidden"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      <span class="availability-toast__accent" aria-hidden="true"></span>
+      <div class="availability-toast__body">
+        <span class="availability-toast__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="availability-toast__icon-circle" cx="12" cy="12" r="12" />
+            <path
+              fill="#fff"
+              d="M10.2 16.2 6 12l1.4-1.4 2.8 2.8 7.4-7.4L19 7.6l-8.8 8.6z"
+            />
+          </svg>
+        </span>
+        <div class="availability-toast__copy">
+          <p class="availability-toast__title">Interview availability has been updated.</p>
+          <p class="availability-toast__sub">
+            You will receive a confirmation email when the candidate accepts a time.
+          </p>
+        </div>
+        <button type="button" class="availability-toast__close" id="availabilityToastCloseBtn" aria-label="Dismiss">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+            />
+          </svg>
+        </button>
       </div>
     </div>
 
